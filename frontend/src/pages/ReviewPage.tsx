@@ -1,6 +1,7 @@
 import { useNavigate, Link } from "react-router-dom";
 import type { Skill } from "../data/skills";
 import type { Role } from "../data/roles";
+/* eslint-disable react-refresh/only-export-components */
 
 function readFromStorage<T>(key: string): T | null {
   try {
@@ -76,7 +77,7 @@ export function ReviewPage() {
             </span>
           </div>
           <span className="text-xs font-medium text-text-muted">
-            Step 2 of 2 — Review
+            Step 2 — Review
           </span>
         </div>
       </header>
@@ -150,10 +151,7 @@ export function ReviewPage() {
 
           <button
             type="button"
-            onClick={() => {
-              // Placeholder for future submit action
-              alert("Profile submitted! (Backend integration coming soon)");
-            }}
+            onClick={() => navigate("/results")}
             className="
               rounded-xl bg-accent px-6 py-2.5 text-sm font-semibold text-white
               shadow-sm transition-all duration-150
@@ -161,7 +159,7 @@ export function ReviewPage() {
               focus:outline-none focus:ring-2 focus:ring-accent-ring focus:ring-offset-2
             "
           >
-            Submit Profile
+            Find Vacancies &rarr;
           </button>
         </div>
       </main>

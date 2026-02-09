@@ -53,7 +53,7 @@ export function SelectionPage() {
             </span>
           </div>
           <span className="text-xs font-medium text-text-muted">
-            Step 1 of 2
+            Step 1 — Profile
           </span>
         </div>
       </header>
