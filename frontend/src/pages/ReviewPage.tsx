@@ -1,6 +1,8 @@
 import { useNavigate, Link } from "react-router-dom";
 import type { Skill } from "../data/skills";
 import type { Role } from "../data/roles";
+import { COMPANY_TYPES } from "../data/companyTypes";
+import type { CompanyPreference } from "../data/companyTypes";
 /* eslint-disable react-refresh/only-export-components */
 
 function readFromStorage<T>(key: string): T | null {
@@ -16,6 +18,11 @@ export function ReviewPage() {
   const navigate = useNavigate();
   const role = readFromStorage<Role>("sm_role");
   const skills = readFromStorage<Skill[]>("sm_skills") ?? [];
+  const experience = readFromStorage<string>("sm_experience") ?? "";
+  const companyPref = readFromStorage<CompanyPreference>("sm_company_pref");
+  const companyLabel = companyPref?.typeId
+    ? COMPANY_TYPES.find((c) => c.id === companyPref.typeId)?.label ?? companyPref.typeId
+    : null;
 
   if (!role || skills.length < 3) {
     return (
@@ -132,6 +139,29 @@ export function ReviewPage() {
               ))}
             </div>
           </div>
+
+          {experience && (
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+                Experience
+              </p>
+              <p className="mt-1 whitespace-pre-line text-sm text-text-secondary">
+                {experience}
+              </p>
+            </div>
+          )}
+
+          {companyLabel && (
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+                Preferred company type
+              </p>
+              <p className="mt-1 text-sm text-text-secondary">
+                {companyLabel}
+                {companyPref?.clarification ? ` — ${companyPref.clarification}` : ""}
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Actions */}

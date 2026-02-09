@@ -57,6 +57,8 @@ export async function getAdvice(
   skill: string,
   jobTitle: string,
   selectedTitles: string[],
+  experience = "",
+  companyPreference = "",
 ): Promise<string> {
   const res = await fetch(`${BASE}/advice`, {
     method: "POST",
@@ -65,6 +67,8 @@ export async function getAdvice(
       skill,
       job_title: jobTitle,
       selected_titles: selectedTitles,
+      experience,
+      company_preference: companyPreference,
     }),
   });
   if (!res.ok) throw new Error(`Advice failed: ${res.status}`);

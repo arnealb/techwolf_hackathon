@@ -5,8 +5,12 @@ import { PreviewCard } from "../components/PreviewCard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import type { Skill } from "../data/skills";
 import type { Role } from "../data/roles";
+import { COMPANY_TYPES } from "../data/companyTypes";
+import type { CompanyPreference } from "../data/companyTypes";
 
 const MIN_SKILLS = 3;
+
+const EMPTY_COMPANY_PREF: CompanyPreference = { typeId: "", clarification: "" };
 
 export function SelectionPage() {
   const navigate = useNavigate();
@@ -17,6 +21,14 @@ export function SelectionPage() {
   const [selectedSkills, setSelectedSkills] = useLocalStorage<Skill[]>(
     "sm_skills",
     [],
+  );
+  const [experience, setExperience] = useLocalStorage<string>(
+    "sm_experience",
+    "",
+  );
+  const [companyPref, setCompanyPref] = useLocalStorage<CompanyPreference>(
+    "sm_company_pref",
+    EMPTY_COMPANY_PREF,
   );
 
   const isValid = selectedRole !== null && selectedSkills.length >= MIN_SKILLS;
@@ -83,6 +95,84 @@ export function SelectionPage() {
                   selected={selectedSkills}
                   onChange={setSelectedSkills}
                 />
+
+                {/* Experience */}
+                <div>
+                  <label
+                    htmlFor="experience"
+                    className="mb-1.5 block text-sm font-medium text-text-primary"
+                  >
+                    Relevant experience{" "}
+                    <span className="font-normal text-text-muted">(optional)</span>
+                  </label>
+                  <textarea
+                    id="experience"
+                    rows={3}
+                    value={experience}
+                    onChange={(e) => setExperience(e.target.value)}
+                    placeholder="e.g. 2 years as a junior data analyst at a fintech startup, built dashboards in Python..."
+                    className="
+                      w-full rounded-xl border border-border bg-surface px-4 py-2.5
+                      text-sm text-text-primary placeholder:text-text-muted
+                      transition-colors
+                      focus:border-border-focus focus:outline-none focus:ring-2 focus:ring-accent-ring
+                    "
+                  />
+                </div>
+
+                {/* Company preference */}
+                <div>
+                  <p className="mb-1.5 text-sm font-medium text-text-primary">
+                    Preferred company type{" "}
+                    <span className="font-normal text-text-muted">(optional)</span>
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {COMPANY_TYPES.map((ct) => {
+                      const active = companyPref.typeId === ct.id;
+                      return (
+                        <button
+                          key={ct.id}
+                          type="button"
+                          onClick={() =>
+                            setCompanyPref((prev) => ({
+                              typeId: active ? "" : ct.id,
+                              clarification: active ? "" : prev.clarification,
+                            }))
+                          }
+                          className={`
+                            rounded-lg px-3 py-1.5 text-xs font-medium transition-colors
+                            ${
+                              active
+                                ? "bg-accent text-white"
+                                : "bg-chip-bg text-chip-text hover:bg-accent-light"
+                            }
+                          `}
+                        >
+                          {ct.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {companyPref.typeId === "other" && (
+                    <input
+                      type="text"
+                      value={companyPref.clarification}
+                      onChange={(e) =>
+                        setCompanyPref((prev) => ({
+                          ...prev,
+                          clarification: e.target.value,
+                        }))
+                      }
+                      placeholder="Please specify..."
+                      className="
+                        mt-2 w-full rounded-xl border border-border bg-surface px-4 py-2
+                        text-sm text-text-primary placeholder:text-text-muted
+                        transition-colors
+                        focus:border-border-focus focus:outline-none focus:ring-2 focus:ring-accent-ring
+                      "
+                    />
+                  )}
+                </div>
               </div>
             </div>
 

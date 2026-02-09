@@ -4,6 +4,8 @@ import { getMissingSkills, getAdvice } from "../services/api";
 import type { MissingSkill } from "../services/api";
 import type { Role } from "../data/roles";
 import type { Skill } from "../data/skills";
+import { COMPANY_TYPES } from "../data/companyTypes";
+import type { CompanyPreference } from "../data/companyTypes";
 
 function read<T>(key: string): T | null {
   try {
@@ -19,6 +21,12 @@ export function SkillGapPage() {
   const role = read<Role>("sm_role");
   const skills = read<Skill[]>("sm_skills") ?? [];
   const selectedTitles = read<string[]>("sm_selected_titles") ?? [];
+  const experience = read<string>("sm_experience") ?? "";
+  const companyPref = read<CompanyPreference>("sm_company_pref");
+  const companyLabel = companyPref?.typeId
+    ? (COMPANY_TYPES.find((c) => c.id === companyPref.typeId)?.label ?? companyPref.typeId) +
+      (companyPref.clarification ? ` (${companyPref.clarification})` : "")
+    : "";
 
   const [missing, setMissing] = useState<MissingSkill[]>([]);
   const [totalVacancies, setTotalVacancies] = useState(0);
@@ -80,7 +88,7 @@ export function SkillGapPage() {
 
     setAdviceMap((prev) => ({ ...prev, [skill]: { loading: true, text: null } }));
 
-    getAdvice(skill, role!.name, selectedTitles)
+    getAdvice(skill, role!.name, selectedTitles, experience, companyLabel)
       .then((text) => {
         setAdviceMap((prev) => ({
           ...prev,
